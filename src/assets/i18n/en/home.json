@@ -6,7 +6,8 @@
     "placeholderSearch": "E.g.: bidding, contracting, COVID-19",
     "placeholderLocation": "Municipality",
     "placeholderDateRange": "Period",
-    "button": "Search"
+    "button": "Search",
+    "advancedSearch": "Advanced search"
   },
   "evolution": {
     "title": "... and keep an eye on the actions of city halls!",

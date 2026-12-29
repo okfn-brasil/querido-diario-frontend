@@ -1,46 +1,56 @@
 <form fxLayout="row" fxLayout.xs="column" fxLayoutGap="16px" fxLayoutGap.xs="0">
   <app-row>
-    <mat-form-field appearance="fill" class="search-input">
-      <mat-icon matPrefix svgIcon="search-gray"></mat-icon>
-      <mat-label>{{ 'search.placeholderSearch' | translate }}</mat-label>
-      <input
-        class="search"
-        #termField
-        matInput
-        [formControl]="termControl"
-        [matAutocomplete]="auto"
-      />
-      <mat-autocomplete class="light" #auto="matAutocomplete">
-        <p
-          class="autocomplete"
-          [style.marginLeft]="'16px'"
-        > <a routerLink="/tecnologia/busca-avancada" target="_blank"><b>Opções de Busca Avançada </b>
-            <mat-icon
-              [appHeight]="12"
-              [appWidth]="12"
-              svgIcon="right-arrow"
-              class="right-arrow"
-            ></mat-icon>
-          </a>
-        </p>
-        <p
-          class="typo-secondary autocomplete-title"
-          [style.marginLeft]="'16px'"
-        >
-          Sugestões de busca:
-        </p>
-        <mat-option
-          *ngFor="let option of filteredOptions | async"
-          [value]="option"
-        >
-          <div fxLayout="row" class="autocomplete">
-            <app-icon [icon]="{ file: 'money', height: 36, width: 36 }">
-            </app-icon>
-            <app-autocomplete-item [title]="option"></app-autocomplete-item>
-          </div>
-        </mat-option>
-      </mat-autocomplete>
-    </mat-form-field>
+    <div class="search-input-column">
+      <mat-form-field appearance="fill" class="search-input">
+        <mat-icon matPrefix svgIcon="search-gray"></mat-icon>
+        <mat-label>{{ 'search.placeholderSearch' | translate }}</mat-label>
+        <input
+          class="search"
+          #termField
+          matInput
+          [formControl]="termControl"
+          [matAutocomplete]="auto"
+        />
+        <mat-autocomplete class="light" #auto="matAutocomplete">
+          <p
+            class="autocomplete"
+            [style.marginLeft]="'16px'"
+          > <a routerLink="/tecnologia/busca-avancada" target="_blank"><b>Opções de Busca Avançada </b>
+              <mat-icon
+                [appHeight]="12"
+                [appWidth]="12"
+                svgIcon="right-arrow"
+                class="right-arrow"
+              ></mat-icon>
+            </a>
+          </p>
+          <p
+            class="typo-secondary autocomplete-title"
+            [style.marginLeft]="'16px'"
+          >
+            Sugestões de busca:
+          </p>
+          <mat-option
+            *ngFor="let option of filteredOptions | async"
+            [value]="option"
+          >
+            <div fxLayout="row" class="autocomplete">
+              <app-icon [icon]="{ file: 'money', height: 36, width: 36 }">
+              </app-icon>
+              <app-autocomplete-item [title]="option"></app-autocomplete-item>
+            </div>
+          </mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+      <button
+        type="button"
+        class="advanced-search-trigger"
+        (click)="openAdvancedSearch()"
+      >
+        {{ 'search.advancedSearch' | translate }}
+        <img src="assets/icons/right-arrow-purple-dark.svg" alt="" />
+      </button>
+    </div>
   </app-row>
 
   <app-row [flex]="true" [gap]="16">
@@ -63,3 +73,7 @@
   </app-row>
   <button (click)="search()" class="btn">{{ 'search.button' | translate }}</button>
 </form>
+<app-advanced-search-modal
+  *ngIf="isAdvancedSearchOpen"
+  (closed)="closeAdvancedSearch()"
+></app-advanced-search-modal>

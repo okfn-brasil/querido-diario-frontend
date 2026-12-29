@@ -52,8 +52,30 @@
       letter-spacing: 0
       line-height: rem(16)
 
+  .search-input-column
+    display: flex
+    flex-direction: column
+    align-items: flex-start
+
   .search-input
     width: rem(313) !important
+
+  .advanced-search-trigger
+    display: flex
+    align-items: center
+    margin-top: rem(4)
+    padding: 0
+    border: none
+    background: transparent
+    color: $purple4
+    font-family: Lato
+    font-size: rem(14)
+    font-weight: 600
+    line-height: rem(19)
+
+    img
+      padding-left: rem(5)
+      transform: translateY(rem(1))
 
   .city-input
     min-width: 235px
@@ -92,7 +114,7 @@
     padding: rem(16) 0 0 rem(16)
 
 @media only screen and (max-width: 768px)
-  .city-input, .period-input
+  .search-input-column, .search-input, .city-input, .period-input
     width: 100% !important
 
   form
