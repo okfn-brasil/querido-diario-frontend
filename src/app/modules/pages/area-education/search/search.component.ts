@@ -68,12 +68,13 @@ export class SearchEducationComponent implements OnInit {
     this.activatedRoute.queryParams
       .subscribe((params) => {
         this.querystring = params.querystring;
+        const alertPeriod = this.resolveAlertPeriod(params);
         this.filters = {
           entities: params.entities,
           subthemes: params.subthemes,
-          period: params.period,
+          period: alertPeriod.period,
           until: params.until,
-          published_since: params.published_since,
+          published_since: alertPeriod.published_since,
           scraped_since: params.scraped_since,
           scraped_until: params.scraped_until,
           territory_id: params.territory_id,
@@ -218,6 +219,20 @@ export class SearchEducationComponent implements OnInit {
       params = params.slice(0, -1);
     }
     return params.replace(/territory_id/g, 'territory_ids');
+  }
+
+  // Alert emails link to a scraped date window without period/published_since.
+  // The period filter otherwise defaults to the last month and drops older gazettes.
+  resolveAlertPeriod(params: { [key: string]: string }): { period: string | number; published_since: string } {
+    const hasScrapedWindow = !!(params.scraped_since || params.scraped_until);
+    const hasExplicitPeriod = params.period !== undefined && params.period !== null && params.period !== '';
+    if (hasScrapedWindow && !hasExplicitPeriod && !params.published_since) {
+      return { period: 4, published_since: '1000-01-01' };
+    }
+    return {
+      period: params.period,
+      published_since: params.published_since,
+    };
   }
 
   getFiltersInfo() {
