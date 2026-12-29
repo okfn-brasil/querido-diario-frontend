@@ -51,6 +51,7 @@ import { ListComponent } from './modules/components/list/list.component';
 import { ModalComponent } from './modules/components/modal/modal.component';
 import { NotificationsComponent } from './modules/components/notifications/notifications.component';
 import { SearchFormComponent } from './modules/components/search-form/search-form.component';
+import { AdvancedSearchModalComponent } from './modules/components/advanced-search-modal/advanced-search-modal.component';
 import { SelectComponent } from './modules/components/select/select.component';
 import { VideoModalComponent } from './modules/components/video-modal/video-modal.component';
 import { ColumnComponent } from './modules/layout/column/column.component';
@@ -153,6 +154,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     WidthDirective,
     GoalsComponent,
     SearchFormComponent,
+    AdvancedSearchModalComponent,
     SelectComponent,
     IconComponent,
     ContentComponent,

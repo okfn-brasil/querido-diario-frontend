@@ -6,7 +6,8 @@
     "placeholderSearch": "Ex.: licitação, contratação, COVID 19",
     "placeholderLocation": "Município",
     "placeholderDateRange": "Período",
-    "button": "Pesquisar"
+    "button": "Pesquisar",
+    "advancedSearch": "Busca avançada"
   },
   "evolution": {
     "title": "... e fique de olho nas ações das prefeituras!",

@@ -1,0 +1,30 @@
+<div class="modal-area" (click)="onClickClose()">
+  <div class="modal" (click)="stopPropagation($event)" role="dialog" aria-modal="true" aria-labelledby="advanced-search-modal-title">
+    <div class="title-area">
+      <button type="button" class="close-btn" (click)="onClickClose()" aria-label="Fechar">
+        <img src="assets/icons/close-icon.svg" alt="" />
+      </button>
+      <div class="title" id="advanced-search-modal-title">Dicas de busca avançada</div>
+    </div>
+
+    <div class="advanced-item" *ngFor="let item of items">
+      <div class="advanced-title" [class.operator]="item.desc">{{ item.title }}</div>
+      <div class="advanced-desc" *ngIf="item.desc">{{ item.desc }}</div>
+      <div class="advanced-note" *ngIf="item.note">{{ item.note }}</div>
+      <div class="advanced-example" *ngIf="item.exampleQuery">
+        Ex:
+        <a
+          [routerLink]="['/pesquisa']"
+          [queryParams]="exampleQueryParams(item.exampleQuery)"
+          target="_blank"
+          rel="noopener"
+        ><b>{{ item.exampleLabel }}</b></a>
+      </div>
+    </div>
+
+    <div class="advanced-item docs-link">
+      Para a explicação completa, com imagens e mais exemplos, veja a página de
+      <a [routerLink]="docsRoute" target="_blank" rel="noopener"><b>busca avançada</b></a>.
+    </div>
+  </div>
+</div>

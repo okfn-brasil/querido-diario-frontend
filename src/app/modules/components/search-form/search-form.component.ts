@@ -18,6 +18,7 @@ import { DownloadCSVService } from './../../../services/download-csv/download-cs
 })
 export class SearchFormComponent implements OnInit {
   termControl = new FormControl();
+  isAdvancedSearchOpen = false;
 
   @Input()
   form: any;
@@ -167,6 +168,14 @@ export class SearchFormComponent implements OnInit {
     this.territoryService.findOne({ territoryId: id }).subscribe((response) => {
       this.selectedCities.push(response);
     });
+  }
+
+  openAdvancedSearch(): void {
+    this.isAdvancedSearchOpen = true;
+  }
+
+  closeAdvancedSearch(): void {
+    this.isAdvancedSearchOpen = false;
   }
 
   search(): void {
